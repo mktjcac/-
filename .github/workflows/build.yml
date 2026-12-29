@@ -17,12 +17,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
-      - run: unzip -q aruku_android_v1.0_source.zip
+      - run: unzip -q aruku_github_source.zip
       - run: gradle --no-daemon :app:assembleDebug
         working-directory: step-counter-android
       - uses: actions/upload-artifact@v4
         with:
           name: aruku-apk
           path: step-counter-android/app/build/outputs/apk/debug/app-debug.apk
-
-          
+          if-no-files-found: error
