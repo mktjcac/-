@@ -17,7 +17,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
-      - run: unzip -q aruku_github_source.zip
+      - run: unzip -q aruku_travel_v1.1_source.zip
       - run: gradle --no-daemon :app:assembleDebug
         working-directory: step-counter-android
       - uses: actions/upload-artifact@v4
